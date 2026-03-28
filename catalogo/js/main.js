@@ -13,7 +13,9 @@ const defaultProfile = {
 const state = {
     query: "",
     featuredSelection: null,
-    profile: defaultProfile
+    previewSelection: null,
+    profile: defaultProfile,
+    lastFocusedElement: null
 };
 
 const elements = {
@@ -33,6 +35,14 @@ const elements = {
     heroTags: document.getElementById("hero-tags"),
     heroPlay: document.getElementById("hero-play"),
     heroMore: document.getElementById("hero-more"),
+    previewModal: document.getElementById("preview-modal"),
+    previewMedia: document.getElementById("preview-media"),
+    previewKicker: document.getElementById("preview-kicker"),
+    previewTitle: document.getElementById("preview-title"),
+    previewMeta: document.getElementById("preview-meta"),
+    previewDescription: document.getElementById("preview-description"),
+    previewTags: document.getElementById("preview-tags"),
+    previewClose: document.getElementById("preview-close"),
     kidsLink: document.getElementById("kids-link"),
     profileIcon: document.getElementById("profile-icon"),
     heroProfileName: document.getElementById("hero-profile-name"),
@@ -86,6 +96,11 @@ function getHeroBackground(image) {
     return `${overlay}, url("${image}")`;
 }
 
+function formatItemMeta(item) {
+    const baseMeta = [item.subtitle, ...(item.meta || [])];
+    return [...baseMeta, item.match].join(" • ");
+}
+
 function updateHero(selection) {
     if (!selection) {
         return;
@@ -98,9 +113,9 @@ function updateHero(selection) {
     elements.hero.style.backgroundImage = getHeroBackground(item.image);
     elements.heroKicker.textContent = `${category.title} para ${state.profile.name}`;
     elements.heroTitle.textContent = item.title;
-    elements.heroMeta.textContent = `${item.subtitle} • ${item.year} • ${item.duration} • ${item.rating} • ${item.match}`;
+    elements.heroMeta.textContent = formatItemMeta(item);
     elements.heroDescription.textContent = item.synopsis;
-    elements.heroPlay.href = item.trailer;
+    elements.heroPlay.textContent = `Assistir trailer de ${item.title}`;
     elements.heroMore.textContent = `Explorar ${category.title}`;
     elements.heroMore.dataset.target = `section-${category.id}`;
 
@@ -110,6 +125,53 @@ function updateHero(selection) {
         tagElement.textContent = tag;
         elements.heroTags.appendChild(tagElement);
     });
+}
+
+function openPreview(selection) {
+    if (!selection) {
+        return;
+    }
+
+    const { item, category } = selection;
+
+    state.previewSelection = selection;
+    state.lastFocusedElement = document.activeElement;
+    elements.previewKicker.textContent = `${category.title} • Trailer oficial`;
+    elements.previewTitle.textContent = item.title;
+    elements.previewMeta.textContent = formatItemMeta(item);
+    elements.previewDescription.textContent = item.synopsis;
+    elements.previewMedia.style.backgroundImage = getHeroBackground(item.image);
+    elements.previewMedia.innerHTML = `
+        <iframe
+            src="https://www.youtube.com/embed/${item.trailerId}?autoplay=1&rel=0"
+            title="Trailer de ${item.title}"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    `;
+    elements.previewTags.innerHTML = "";
+
+    item.tags.forEach((tag) => {
+        const tagElement = document.createElement("span");
+        tagElement.textContent = tag;
+        elements.previewTags.appendChild(tagElement);
+    });
+
+    elements.previewModal.hidden = false;
+    document.body.classList.add("modal-open");
+    elements.previewClose.focus();
+}
+
+function closePreview() {
+    state.previewSelection = null;
+    elements.previewModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    elements.previewMedia.innerHTML = "";
+
+    if (state.lastFocusedElement instanceof HTMLElement) {
+        state.lastFocusedElement.focus();
+    }
 }
 
 function filterCategories(query) {
@@ -177,6 +239,9 @@ function bindEvents() {
         const nextTheme = document.body.classList.contains("light") ? "dark" : "light";
         applyTheme(nextTheme, elements.themeToggle);
         updateHero(state.featuredSelection);
+        if (!elements.previewModal.hidden) {
+            openPreview(state.previewSelection);
+        }
     });
 
     elements.searchInput?.addEventListener("input", (event) => {
@@ -206,6 +271,10 @@ function bindEvents() {
         updateHero(event.detail);
     });
 
+    document.addEventListener("catalog:open-preview", (event) => {
+        openPreview(event.detail);
+    });
+
     elements.heroMore?.addEventListener("click", () => {
         const targetId = elements.heroMore.dataset.target;
         if (!targetId) {
@@ -213,6 +282,23 @@ function bindEvents() {
         }
 
         document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    elements.heroPlay?.addEventListener("click", () => {
+        openPreview(state.featuredSelection);
+    });
+
+    elements.previewClose?.addEventListener("click", closePreview);
+    elements.previewModal?.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLElement && event.target.dataset.closePreview === "true") {
+            closePreview();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !elements.previewModal.hidden) {
+            closePreview();
+        }
     });
 }
 

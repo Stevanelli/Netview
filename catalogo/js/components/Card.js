@@ -52,7 +52,7 @@ export function createCard(item, category) {
 
     const subtitle = document.createElement("p");
     subtitle.className = "movie-subtitle";
-    subtitle.textContent = `${item.subtitle} • ${item.year} • ${item.duration} • ${item.rating}`;
+    subtitle.textContent = [item.subtitle, ...(item.meta || [])].join(" • ");
 
     const synopsis = document.createElement("p");
     synopsis.className = "movie-synopsis";
@@ -72,7 +72,7 @@ export function createCard(item, category) {
     const metaLeft = document.createElement("div");
     metaLeft.className = "card-meta__left";
 
-    [item.match, item.rating].forEach((value) => {
+    [item.match, category.title].forEach((value) => {
         const pill = document.createElement("span");
         pill.className = "card-pill";
         pill.textContent = value;
@@ -91,12 +91,15 @@ export function createCard(item, category) {
     const actions = document.createElement("div");
     actions.className = "card-actions";
 
-    const trailerLink = document.createElement("a");
+    const trailerLink = document.createElement("button");
+    trailerLink.type = "button";
     trailerLink.className = "card-link card-link--primary";
-    trailerLink.href = item.trailer;
-    trailerLink.target = "_blank";
-    trailerLink.rel = "noreferrer noopener";
-    trailerLink.textContent = "Trailer";
+    trailerLink.textContent = "Trailer oficial";
+    trailerLink.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("catalog:open-preview", {
+            detail: { item, category }
+        }));
+    });
 
     const categoryLink = document.createElement("a");
     categoryLink.className = "card-link card-link--secondary";

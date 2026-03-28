@@ -72,10 +72,9 @@
             <div class="hero-tags" id="hero-tags"></div>
 
             <div class="hero-actions">
-                <a id="hero-play" class="hero-button hero-button--primary" href="#" target="_blank"
-                    rel="noreferrer noopener">
-                    Assistir trailer
-                </a>
+                <button id="hero-play" class="hero-button hero-button--primary" type="button">
+                    Trailer oficial
+                </button>
                 <button id="hero-more" class="hero-button hero-button--secondary" type="button">
                     Explorar categoria
                 </button>
@@ -129,6 +128,32 @@
             </div>
         </div>
     </footer>
+
+    <div class="preview-modal" id="preview-modal" hidden>
+        <button class="preview-modal__backdrop" type="button" data-close-preview="true"
+            aria-label="Fechar prévia"></button>
+
+        <section class="preview-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+            <div class="preview-modal__media" id="preview-media"></div>
+
+            <div class="preview-modal__body">
+                <div class="preview-modal__topbar">
+                    <p class="preview-modal__kicker" id="preview-kicker">Trailer em destaque</p>
+                    <button class="preview-modal__close" id="preview-close" type="button" aria-label="Fechar">
+                        Fechar
+                    </button>
+                </div>
+
+                <h2 id="preview-title">Título</h2>
+                <p class="preview-modal__meta" id="preview-meta"></p>
+                <p class="preview-modal__description" id="preview-description"></p>
+                <div class="preview-modal__tags" id="preview-tags"></div>
+                <p class="preview-modal__notice">
+                    Trailer oficial correspondente ao título selecionado no catálogo.
+                </p>
+            </div>
+        </section>
+    </div>
 
     <script type="module" src="js/main.js"></script>
 </body>

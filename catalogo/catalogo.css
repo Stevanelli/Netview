@@ -31,6 +31,10 @@ body {
     transition: background 0.35s ease, color 0.35s ease;
 }
 
+body.modal-open {
+    overflow: hidden;
+}
+
 body.light {
     --bg: #f2f4f8;
     --bg-soft: #ffffff;
@@ -629,6 +633,123 @@ body.light .progress-shell {
     text-decoration: none;
 }
 
+.preview-modal[hidden] {
+    display: none;
+}
+
+.preview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+.preview-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    background: rgba(3, 4, 9, 0.74);
+    cursor: pointer;
+}
+
+.preview-modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(920px, 100%);
+    overflow: hidden;
+    border-radius: 1.6rem;
+    border: 1px solid var(--border);
+    background: var(--panel-strong);
+    box-shadow: var(--shadow);
+}
+
+.preview-modal__media {
+    min-height: clamp(220px, 38vw, 360px);
+    background-position: center;
+    background-size: cover;
+}
+
+.preview-modal__media iframe {
+    width: 100%;
+    height: clamp(220px, 38vw, 360px);
+    display: block;
+    border: 0;
+}
+
+.preview-modal__body {
+    padding: 1.35rem;
+}
+
+.preview-modal__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.preview-modal__kicker,
+.preview-modal__meta,
+.preview-modal__notice {
+    color: var(--muted);
+}
+
+.preview-modal__kicker {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.85rem;
+}
+
+.preview-modal__close {
+    min-height: 2.6rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.preview-modal__body h2 {
+    margin: 0.85rem 0 0;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+.preview-modal__meta,
+.preview-modal__description,
+.preview-modal__notice {
+    line-height: 1.7;
+}
+
+.preview-modal__description {
+    margin: 0.75rem 0 0;
+}
+
+.preview-modal__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+
+.preview-modal__tags span {
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.light .preview-modal__tags span {
+    background: rgba(24, 28, 36, 0.06);
+}
+
+.preview-modal__notice {
+    margin: 1rem 0 0;
+}
+
 @media (max-width: 1080px) {
     .navbar {
         align-items: flex-start;
@@ -729,5 +850,18 @@ body.light .progress-shell {
     .footer {
         padding-left: 0.5rem;
         padding-right: 0.5rem;
+    }
+
+    .preview-modal {
+        padding: 0.5rem;
+    }
+
+    .preview-modal__topbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .preview-modal__close {
+        width: 100%;
     }
 }

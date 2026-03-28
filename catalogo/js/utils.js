@@ -65,10 +65,8 @@ export function buildSearchText(item, category) {
         item.title,
         item.subtitle,
         item.synopsis,
-        item.year,
-        item.duration,
+        ...(item.meta || []),
         item.match,
-        item.rating,
         category.title,
         category.description,
         ...(item.tags || [])
