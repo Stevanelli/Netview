@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix | Catálogo</title>
+    <meta name="description" content="Catálogo interativo com busca, destaque principal e carrosséis navegáveis.">
+    <link rel="stylesheet" href="catalogo.css">
+</head>
+
+<body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="navbar" id="navbar">
+        <div class="navbar-left">
+            <a class="logo" href="../index.html" aria-label="Voltar para seleção de perfis">NETFLIX</a>
+
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav">
+                Menu
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Atalhos do catálogo">
+                <button class="nav-link is-active" type="button" data-shortcut="">
+                    Destaques
+                </button>
+                <button class="nav-link" type="button" data-shortcut="acao">
+                    Ação
+                </button>
+                <button class="nav-link" type="button" data-shortcut="series">
+                    Séries
+                </button>
+                <button class="nav-link" type="button" data-shortcut="suspense">
+                    Suspense
+                </button>
+                <button class="nav-link" type="button" data-shortcut="familia">
+                    Família
+                </button>
+            </nav>
+        </div>
+
+        <div class="navbar-right">
+            <label class="search-shell" for="catalog-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="catalog-search" type="search" placeholder="Buscar título, gênero ou tag">
+            </label>
+
+            <button id="catalog-theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">
+                Tema claro
+            </button>
+
+            <a href="../index.html" class="profile-summary" aria-label="Trocar perfil">
+                <img id="profile-icon" class="profile-icon" src="../assets/perfil_1.png" alt="Avatar do perfil ativo">
+                <div>
+                    <span class="profile-summary__label">Assistindo como</span>
+                    <strong id="kids-link">Visitante</strong>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-banner" id="hero">
+        <div class="hero-content">
+            <p class="hero-kicker" id="hero-kicker">Destaque da noite</p>
+            <h1 id="hero-title">Preparando catálogo...</h1>
+            <p class="hero-meta" id="hero-meta"></p>
+            <p class="hero-description" id="hero-description">
+                Selecione um destaque ou use a busca para atualizar esta área.
+            </p>
+
+            <div class="hero-tags" id="hero-tags"></div>
+
+            <div class="hero-actions">
+                <a id="hero-play" class="hero-button hero-button--primary" href="#" target="_blank"
+                    rel="noreferrer noopener">
+                    Assistir trailer
+                </a>
+                <button id="hero-more" class="hero-button hero-button--secondary" type="button">
+                    Explorar categoria
+                </button>
+            </div>
+        </div>
+
+        <aside class="hero-profile-card">
+            <p class="hero-profile-card__label">Perfil ativo</p>
+            <div class="hero-profile-card__summary">
+                <img id="hero-profile-image" src="../assets/perfil_1.png" alt="Avatar do perfil ativo">
+                <div>
+                    <strong id="hero-profile-name">Visitante</strong>
+                    <p id="hero-profile-copy">
+                        Suas recomendações aparecem aqui com base no perfil escolhido.
+                    </p>
+                </div>
+            </div>
+
+            <ul class="hero-profile-card__list">
+                <li>Busca em tempo real no catálogo.</li>
+                <li>Carrosséis com botões de navegação e rolagem por toque.</li>
+                <li>Destaques que mudam quando você escolhe outro card.</li>
+            </ul>
+        </aside>
+    </section>
+
+    <main class="sliders-container">
+        <section class="content-toolbar">
+            <div>
+                <p class="toolbar-kicker">Catálogo dinâmico</p>
+                <h2>Continue explorando</h2>
+            </div>
+            <p class="results-count" id="results-count">Carregando títulos...</p>
+        </section>
+
+        <section class="empty-state" id="empty-state" hidden>
+            <h3>Nenhum resultado encontrado</h3>
+            <p>Tente outro termo de busca ou volte para os atalhos acima.</p>
+        </section>
+
+        <div id="main-content"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Projeto estático com seleção de perfil, busca instantânea e catálogo responsivo.</p>
+            <div class="footer-links">
+                <a href="../index.html">Trocar perfil</a>
+                <a href="#hero">Voltar ao topo</a>
+                <a href="#main-content">Ver catálogo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

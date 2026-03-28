@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix | Seleção de Perfil</title>
+    <meta name="description" content="Escolha um perfil e entre em uma experiência Netflix mais bonita, funcional e responsiva.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-backdrop" aria-hidden="true">
+        <span class="glow glow-red"></span>
+        <span class="glow glow-gold"></span>
+        <span class="grid-overlay"></span>
+    </div>
+
+    <main class="home-shell">
+        <header class="topbar">
+            <a class="brand" href="./index.html" aria-label="Voltar para a tela inicial">NETFLIX</a>
+
+            <div class="topbar-actions">
+                <span class="status-pill">Demo interativa</span>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema" type="button">
+                    <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+                    <span class="theme-toggle__label">Tema claro</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">Experiência renovada</p>
+                <h1>Escolha um perfil e volte direto para o que você gosta de assistir.</h1>
+                <p class="hero-text">
+                    Agora sua home salva o perfil ativo, destaca a próxima sessão e abre um catálogo mais funcional
+                    tanto no desktop quanto no celular.
+                </p>
+
+                <div class="hero-actions">
+                    <button id="resume-profile" class="button button-primary" type="button" hidden>
+                        Continuar perfil salvo
+                    </button>
+                    <a class="button button-secondary" href="#profiles">Escolher perfil</a>
+                </div>
+
+                <article class="saved-profile-card" id="saved-profile-card" hidden>
+                    <img id="saved-profile-avatar" src="assets/perfil_1.png" alt="Avatar do perfil salvo">
+                    <div>
+                        <p class="saved-profile-card__label">Último acesso</p>
+                        <h2 id="saved-profile-name">Visitante</h2>
+                        <p class="saved-profile-card__meta" id="saved-profile-meta">
+                            Seu perfil salvo aparece aqui para você continuar com um toque.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="hero-panel" aria-label="Resumo da experiência">
+                <p class="hero-panel__label">O que melhorou</p>
+
+                <div class="feature-card">
+                    <strong>Seleção com memória</strong>
+                    <p>O site salva o perfil, reaproveita a preferência e personaliza a navegação.</p>
+                </div>
+
+                <div class="feature-card">
+                    <strong>Catálogo mais vivo</strong>
+                    <p>Agora existe destaque principal, busca, carrosséis navegáveis e atalhos de categoria.</p>
+                </div>
+
+                <div class="feature-card">
+                    <strong>Responsivo de verdade</strong>
+                    <p>Layout adaptado para celular, com botões maiores, menu móvel e leitura mais confortável.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="profiles-panel" id="profiles" aria-labelledby="profiles-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Perfis disponíveis</p>
+                    <h2 id="profiles-title">Quem está assistindo?</h2>
+                </div>
+                <button id="manage-profiles" class="button button-ghost" type="button">
+                    Gerenciar perfis
+                </button>
+            </div>
+
+            <nav aria-label="Seletor de perfil">
+                <ul class="profiles-grid">
+                    <li>
+                        <button type="button" class="profile-card" data-name="Pipoca" data-img="assets/perfil_1.png"
+                            data-accent="#f5c542" data-vibe="Ação e aventura" data-preference="em-alta">
+                            <span class="profile-card__accent"></span>
+                            <img src="assets/perfil_1.png" alt="Perfil Pipoca">
+                            <strong>Pipoca</strong>
+                            <span>Explosões, adrenalina e grandes estreias.</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="profile-card" data-name="Terror" data-img="assets/perfil_2.png"
+                            data-accent="#b3132b" data-vibe="Suspense e tensão" data-preference="suspense">
+                            <span class="profile-card__accent"></span>
+                            <img src="assets/perfil_2.png" alt="Perfil Terror">
+                            <strong>Terror</strong>
+                            <span>Clima sombrio, reviravoltas e noites intensas.</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="profile-card" data-name="Maratona" data-img="assets/perfil_3.png"
+                            data-accent="#1b73e8" data-vibe="Séries para longas sessões" data-preference="series">
+                            <span class="profile-card__accent"></span>
+                            <img src="assets/perfil_3.png" alt="Perfil Maratona">
+                            <strong>Maratona</strong>
+                            <span>Temporadas longas, personagens marcantes e episódios em sequência.</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="profile-card" data-name="Clássicos" data-img="assets/perfil_4.png"
+                            data-accent="#2d9c74" data-vibe="Conforto e nostalgia" data-preference="familia">
+                            <span class="profile-card__accent"></span>
+                            <img src="assets/perfil_4.png" alt="Perfil Clássicos">
+                            <strong>Clássicos</strong>
+                            <span>Filmes reconfortantes, aventura leve e sessões para relaxar.</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <p class="selected-profile" id="selected-profile" aria-live="polite">
+                Selecione um perfil para abrir o catálogo personalizado.
+            </p>
+        </section>
+    </main>
+
+    <script src="theme.js" defer></script>
+</body>
+
+</html>
